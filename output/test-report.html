@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>药物跨科社交网络导航仪 - 风险报告</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 20px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .header h1 { font-size: 28px; margin-bottom: 10px; }
+    .header p { opacity: 0.9; }
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .card h3 { color: #666; font-size: 14px; margin-bottom: 10px; }
+    .card .value { font-size: 32px; font-weight: bold; color: #333; }
+    .card.high .value { color: #e74c3c; }
+    .card.medium .value { color: #f39c12; }
+    .card.low .value { color: #3498db; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .chart-container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .chart-container h2 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .chart { height: 400px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #333;
+    }
+    tr:hover { background: #f8f9fa; }
+    .risk-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .risk-high { background: #ffeaea; color: #e74c3c; }
+    .risk-medium { background: #fff4e5; color: #f39c12; }
+    .risk-low { background: #e8f4fd; color: #3498db; }
+    .footer {
+      text-align: center;
+      color: #999;
+      margin-top: 30px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>💊 药物跨科社交网络导航仪</h1>
+      <p>生成时间: 2026/3/27 20:51:44</p>
+      <p>跨科室患者: 15 位 | 风险案例: 37 个</p>
+    </div>
+
+    <div class="summary-cards">
+      <div class="card">
+        <h3>风险案例总数</h3>
+        <div class="value">37</div>
+      </div>
+      <div class="card high">
+        <h3>高风险案例</h3>
+        <div class="value">20</div>
+      </div>
+      <div class="card medium">
+        <h3>中风险案例</h3>
+        <div class="value">16</div>
+      </div>
+      <div class="card low">
+        <h3>低风险案例</h3>
+        <div class="value">1</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <h2>🔗 药物相互作用网络</h2>
+        <div id="networkChart" class="chart"></div>
+      </div>
+      <div class="chart-container">
+        <h2>📊 风险分布</h2>
+        <div id="distributionChart" class="chart"></div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <h2>🔥 风险热力图</h2>
+        <div id="heatmapChart" class="chart"></div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <h2>⚠️ 风险详情列表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>患者</th>
+            <th>药物A</th>
+            <th>药物B</th>
+            <th>严重程度</th>
+            <th>风险等级</th>
+            <th>涉及科室</th>
+            <th>相互作用描述</th>
+            <th>处理建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>戚十四</td>
+            <td>舍曲林</td>
+            <td>MAO抑制剂</td>
+            <td>5级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 精神科</td>
+            <td>两药联用可能导致5-HT综合征，危及生命</td>
+            <td>禁止联用，MAO抑制剂停用2周后才能使用舍曲林</td>
+          </tr>
+          
+          <tr>
+            <td>戚十四</td>
+            <td>MAO抑制剂</td>
+            <td>氟西汀</td>
+            <td>5级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 精神科</td>
+            <td>两药联用可能导致5-HT综合征，危及生命</td>
+            <td>禁止联用，氟西汀停用5周后才能使用MAO抑制剂</td>
+          </tr>
+          
+          <tr>
+            <td>戚十四</td>
+            <td>MAO抑制剂</td>
+            <td>帕罗西汀</td>
+            <td>5级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 精神科</td>
+            <td>两药联用可能导致5-HT综合征</td>
+            <td>禁止联用</td>
+          </tr>
+          
+          <tr>
+            <td>张三</td>
+            <td>华法林</td>
+            <td>阿司匹林</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 消化内科, 风湿免疫科</td>
+            <td>阿司匹林抑制血小板聚集，与华法林联用增加出血风险</td>
+            <td>如需联用，应降低华法林剂量，并密切监测INR</td>
+          </tr>
+          
+          <tr>
+            <td>张三</td>
+            <td>华法林</td>
+            <td>布洛芬</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 消化内科, 风湿免疫科</td>
+            <td>布洛芬抑制血小板聚集，与华法林联用增加出血风险</td>
+            <td>建议使用对乙酰氨基酚替代布洛芬</td>
+          </tr>
+          
+          <tr>
+            <td>张三</td>
+            <td>华法林</td>
+            <td>甲硝唑</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 消化内科, 风湿免疫科</td>
+            <td>甲硝唑抑制华法林代谢，增强抗凝作用</td>
+            <td>密切监测INR，必要时减少华法林剂量</td>
+          </tr>
+          
+          <tr>
+            <td>李四</td>
+            <td>ACEI</td>
+            <td>螺内酯</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 肾内科, 内分泌科</td>
+            <td>ACEI与螺内酯联用可能导致高钾血症</td>
+            <td>密切监测血钾水平，如血钾>5.0mmol/L应停药</td>
+          </tr>
+          
+          <tr>
+            <td>李四</td>
+            <td>ACEI</td>
+            <td>氯化钾</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 肾内科, 内分泌科</td>
+            <td>ACEI与钾剂联用可能导致高钾血症</td>
+            <td>避免联用，或密切监测血钾</td>
+          </tr>
+          
+          <tr>
+            <td>王五</td>
+            <td>地高辛</td>
+            <td>胺碘酮</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 风湿免疫科, 消化内科, 呼吸内科</td>
+            <td>胺碘酮增加地高辛血药浓度，可能导致地高辛中毒</td>
+            <td>地高辛剂量减半，并监测血药浓度</td>
+          </tr>
+          
+          <tr>
+            <td>孙七</td>
+            <td>美托洛尔</td>
+            <td>维拉帕米</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 感染科, 心血管内科</td>
+            <td>两药联用抑制心脏传导，增加心动过缓和心衰风险</td>
+            <td>避免联用，或密切监测心功能</td>
+          </tr>
+          
+          <tr>
+            <td>周八</td>
+            <td>二甲双胍</td>
+            <td>碘造影剂</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>内分泌科, 放射科</td>
+            <td>造影剂可能导致急性肾损伤，增加二甲双胍乳酸酸中毒风险</td>
+            <td>造影前48小时停用二甲双胍，造影后复查肾功能再恢复用药</td>
+          </tr>
+          
+          <tr>
+            <td>吴九</td>
+            <td>华法林</td>
+            <td>阿司匹林</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 呼吸内科, 内分泌科</td>
+            <td>阿司匹林抑制血小板聚集，与华法林联用增加出血风险</td>
+            <td>如需联用，应降低华法林剂量，并密切监测INR</td>
+          </tr>
+          
+          <tr>
+            <td>郑十</td>
+            <td>庆大霉素</td>
+            <td>头孢噻啶</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 消化内科</td>
+            <td>两药联用增加肾毒性风险</td>
+            <td>避免联用，或密切监测肾功能</td>
+          </tr>
+          
+          <tr>
+            <td>冯十一</td>
+            <td>环孢素</td>
+            <td>酮康唑</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 皮肤科, 心血管内科</td>
+            <td>酮康唑抑制环孢素代谢，增加血药浓度</td>
+            <td>环孢素剂量减半，监测血药浓度</td>
+          </tr>
+          
+          <tr>
+            <td>冯十一</td>
+            <td>环孢素</td>
+            <td>红霉素</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 皮肤科, 心血管内科</td>
+            <td>红霉素抑制环孢素代谢，增加血药浓度</td>
+            <td>环孢素剂量减半，监测血药浓度</td>
+          </tr>
+          
+          <tr>
+            <td>冯十一</td>
+            <td>环孢素</td>
+            <td>阿托伐他汀</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 皮肤科, 心血管内科</td>
+            <td>环孢素增加阿托伐他汀血药浓度，增加肌病风险</td>
+            <td>避免联用，或使用普伐他汀</td>
+          </tr>
+          
+          <tr>
+            <td>姜十三</td>
+            <td>利福平</td>
+            <td>口服避孕药</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 妇产科</td>
+            <td>利福平加速口服避孕药代谢，降低避孕效果</td>
+            <td>联用时使用其他避孕方式</td>
+          </tr>
+          
+          <tr>
+            <td>戚十五</td>
+            <td>氢氯噻嗪</td>
+            <td>锂盐</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 精神科</td>
+            <td>噻嗪类利尿剂减少锂盐排泄，增加锂中毒风险</td>
+            <td>避免联用，或监测血锂浓度</td>
+          </tr>
+          
+          <tr>
+            <td>戚十五</td>
+            <td>普萘洛尔</td>
+            <td>维拉帕米</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>心血管内科, 精神科</td>
+            <td>两药联用抑制心脏传导</td>
+            <td>避免联用</td>
+          </tr>
+          
+          <tr>
+            <td>苏十七</td>
+            <td>异烟肼</td>
+            <td>苯妥英钠</td>
+            <td>4级</td>
+            <td><span class="risk-badge risk-high">high</span></td>
+            <td>风湿免疫科, 呼吸内科</td>
+            <td>异烟肼抑制苯妥英钠代谢，增加其毒性</td>
+            <td>监测苯妥英钠血药浓度</td>
+          </tr>
+          
+          <tr>
+            <td>张三</td>
+            <td>阿司匹林</td>
+            <td>布洛芬</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 消化内科, 风湿免疫科</td>
+            <td>布洛芬可能拮抗阿司匹林心血管保护作用</td>
+            <td>有心血管疾病者避免联用</td>
+          </tr>
+          
+          <tr>
+            <td>王五</td>
+            <td>地高辛</td>
+            <td>呋塞米</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 风湿免疫科, 消化内科, 呼吸内科</td>
+            <td>呋塞米导致低钾血症，增加地高辛毒性风险</td>
+            <td>注意补钾，监测血钾水平</td>
+          </tr>
+          
+          <tr>
+            <td>赵六</td>
+            <td>西咪替丁</td>
+            <td>氨茶碱</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>消化内科, 呼吸内科</td>
+            <td>西咪替丁降低氨茶碱代谢，增加氨茶碱血药浓度</td>
+            <td>监测氨茶碱血药浓度，必要时减量</td>
+          </tr>
+          
+          <tr>
+            <td>赵六</td>
+            <td>氨茶碱</td>
+            <td>红霉素</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>消化内科, 呼吸内科</td>
+            <td>红霉素降低氨茶碱代谢，增加氨茶碱血药浓度</td>
+            <td>监测氨茶碱血药浓度</td>
+          </tr>
+          
+          <tr>
+            <td>周八</td>
+            <td>二甲双胍</td>
+            <td>罗格列酮</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>内分泌科, 放射科</td>
+            <td>两药联用增强降糖效果</td>
+            <td>监测血糖，可能需调整剂量</td>
+          </tr>
+          
+          <tr>
+            <td>吴九</td>
+            <td>华法林</td>
+            <td>左氧氟沙星</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 呼吸内科, 内分泌科</td>
+            <td>左氧氟沙星可能增强华法林抗凝作用</td>
+            <td>监测INR</td>
+          </tr>
+          
+          <tr>
+            <td>吴九</td>
+            <td>华法林</td>
+            <td>辛伐他汀</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 呼吸内科, 内分泌科</td>
+            <td>辛伐他汀可能增强华法林抗凝作用</td>
+            <td>监测INR</td>
+          </tr>
+          
+          <tr>
+            <td>郑十</td>
+            <td>袢利尿剂</td>
+            <td>阿米卡星</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>风湿免疫科, 消化内科</td>
+            <td>袢利尿剂增强氨基糖苷类耳毒性</td>
+            <td>避免联用，或监测听力</td>
+          </tr>
+          
+          <tr>
+            <td>陈十二</td>
+            <td>奥美拉唑</td>
+            <td>氯吡格雷</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 风湿免疫科, 内分泌科</td>
+            <td>奥美拉唑抑制氯吡格雷活化，降低抗血小板效果</td>
+            <td>考虑使用泮托拉唑替代</td>
+          </tr>
+          
+          <tr>
+            <td>陈十二</td>
+            <td>氯吡格雷</td>
+            <td>兰索拉唑</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 风湿免疫科, 内分泌科</td>
+            <td>兰索拉唑抑制氯吡格雷活化，降低抗血小板效果</td>
+            <td>考虑使用泮托拉唑替代</td>
+          </tr>
+          
+          <tr>
+            <td>陈十二</td>
+            <td>胰岛素</td>
+            <td>曲格列酮</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 风湿免疫科, 内分泌科</td>
+            <td>曲格列酮增强胰岛素降糖作用</td>
+            <td>减少胰岛素剂量，密切监测血糖</td>
+          </tr>
+          
+          <tr>
+            <td>龙十六</td>
+            <td>硝苯地平</td>
+            <td>地高辛</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>心血管内科, 消化内科, 内分泌科</td>
+            <td>硝苯地平可能增加地高辛血药浓度</td>
+            <td>监测地高辛血药浓度</td>
+          </tr>
+          
+          <tr>
+            <td>苏十七</td>
+            <td>异烟肼</td>
+            <td>利福平</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>风湿免疫科, 呼吸内科</td>
+            <td>两药联用增加肝毒性风险</td>
+            <td>密切监测肝功能</td>
+          </tr>
+          
+          <tr>
+            <td>苏十七</td>
+            <td>金刚烷胺</td>
+            <td>抗胆碱药</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>风湿免疫科, 呼吸内科</td>
+            <td>金刚烷胺增强抗胆碱药作用</td>
+            <td>减少抗胆碱药剂量</td>
+          </tr>
+          
+          <tr>
+            <td>郑十八</td>
+            <td>阿司匹林</td>
+            <td>布洛芬</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>内分泌科</td>
+            <td>布洛芬可能拮抗阿司匹林心血管保护作用</td>
+            <td>有心血管疾病者避免联用</td>
+          </tr>
+          
+          <tr>
+            <td>郑十八</td>
+            <td>阿司匹林</td>
+            <td>氯吡格雷</td>
+            <td>3级</td>
+            <td><span class="risk-badge risk-medium">medium</span></td>
+            <td>内分泌科</td>
+            <td>两药联用增强抗血小板作用</td>
+            <td>监测出血体征</td>
+          </tr>
+          
+          <tr>
+            <td>龙十六</td>
+            <td>洛哌丁胺</td>
+            <td>阿托品</td>
+            <td>2级</td>
+            <td><span class="risk-badge risk-low">low</span></td>
+            <td>心血管内科, 消化内科, 内分泌科</td>
+            <td>两药联用可能增强抗胆碱作用</td>
+            <td>注意抗胆碱副作用</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <p>药物跨科社交网络导航仪 v1.0.0 | 仅供参考，请以临床判断为准</p>
+    </div>
+  </div>
+
+  <script>
+    // 初始化图表
+    const networkChart = echarts.init(document.getElementById('networkChart'));
+    const distributionChart = echarts.init(document.getElementById('distributionChart'));
+    const heatmapChart = echarts.init(document.getElementById('heatmapChart'));
+
+    // 热力图数据
+    const heatmapData = {"drugs":["ACEI","MAO抑制剂","二甲双胍","兰索拉唑","利福平","华法林","口服避孕药","呋塞米","地高辛","头孢噻啶","奥美拉唑","左氧氟沙星","布洛芬","帕罗西汀","庆大霉素","异烟肼","抗胆碱药","普萘洛尔","曲格列酮","氟西汀","氢氯噻嗪","氨茶碱","氯化钾","氯吡格雷","洛哌丁胺","环孢素","甲硝唑","硝苯地平","碘造影剂","红霉素","维拉帕米","罗格列酮","美托洛尔","胰岛素","胺碘酮","舍曲林","苯妥英钠","螺内酯","袢利尿剂","西咪替丁","辛伐他汀","酮康唑","金刚烷胺","锂盐","阿司匹林","阿托伐他汀","阿托品","阿米卡星"],"data":[[0,22,4],[0,37,4],[1,13,5],[1,19,5],[1,35,5],[2,28,4],[2,31,3],[3,23,3],[4,6,4],[4,15,3],[5,11,3],[5,12,4],[5,26,4],[5,40,3],[5,44,4],[6,4,4],[7,8,3],[8,7,3],[8,27,3],[8,34,4],[9,14,4],[10,23,3],[11,5,3],[12,5,4],[12,44,3],[13,1,5],[14,9,4],[15,4,3],[15,36,4],[16,42,3],[17,30,4],[18,33,3],[19,1,5],[20,43,4],[21,29,3],[21,39,3],[22,0,4],[23,3,3],[23,10,3],[23,44,3],[24,46,2],[25,29,4],[25,41,4],[25,45,4],[26,5,4],[27,8,3],[28,2,4],[29,21,3],[29,25,4],[30,17,4],[30,32,4],[31,2,3],[32,30,4],[33,18,3],[34,8,4],[35,1,5],[36,15,4],[37,0,4],[38,47,3],[39,21,3],[40,5,3],[41,25,4],[42,16,3],[43,20,4],[44,5,4],[44,12,3],[44,23,3],[45,25,4],[46,24,2],[47,38,3]]};
+
+    // 药物网络图
+    networkChart.setOption({
+      tooltip: {
+        trigger: 'item',
+        formatter: '{b}'
+      },
+      legend: {
+        data: ['高风险药物', '中风险药物', '低风险药物']
+      },
+      series: [{
+        type: 'graph',
+        layout: 'force',
+        symbolSize: 50,
+        roam: true,
+        label: { show: true, position: 'bottom', fontSize: 12 },
+        edgeSymbol: ['circle', 'arrow'],
+        edgeSymbolSize: [4, 10],
+        data: [{"name":"舍曲林","symbolSize":35,"category":1},{"name":"MAO抑制剂","symbolSize":45,"category":0},{"name":"氟西汀","symbolSize":35,"category":1},{"name":"帕罗西汀","symbolSize":35,"category":1},{"name":"华法林","symbolSize":60,"category":0},{"name":"阿司匹林","symbolSize":55,"category":0},{"name":"布洛芬","symbolSize":45,"category":0},{"name":"甲硝唑","symbolSize":35,"category":1},{"name":"ACEI","symbolSize":40,"category":1},{"name":"螺内酯","symbolSize":35,"category":1},{"name":"氯化钾","symbolSize":35,"category":1},{"name":"地高辛","symbolSize":45,"category":0},{"name":"胺碘酮","symbolSize":35,"category":1},{"name":"美托洛尔","symbolSize":35,"category":1},{"name":"维拉帕米","symbolSize":40,"category":1},{"name":"二甲双胍","symbolSize":40,"category":1},{"name":"碘造影剂","symbolSize":35,"category":1},{"name":"庆大霉素","symbolSize":35,"category":1},{"name":"头孢噻啶","symbolSize":35,"category":1},{"name":"环孢素","symbolSize":45,"category":0},{"name":"酮康唑","symbolSize":35,"category":1},{"name":"红霉素","symbolSize":40,"category":1},{"name":"阿托伐他汀","symbolSize":35,"category":1},{"name":"利福平","symbolSize":40,"category":1},{"name":"口服避孕药","symbolSize":35,"category":1},{"name":"氢氯噻嗪","symbolSize":35,"category":1},{"name":"锂盐","symbolSize":35,"category":1},{"name":"普萘洛尔","symbolSize":35,"category":1},{"name":"异烟肼","symbolSize":40,"category":1},{"name":"苯妥英钠","symbolSize":35,"category":1},{"name":"呋塞米","symbolSize":35,"category":1},{"name":"西咪替丁","symbolSize":35,"category":1},{"name":"氨茶碱","symbolSize":40,"category":1},{"name":"罗格列酮","symbolSize":35,"category":1},{"name":"左氧氟沙星","symbolSize":35,"category":1},{"name":"辛伐他汀","symbolSize":35,"category":1},{"name":"袢利尿剂","symbolSize":35,"category":1},{"name":"阿米卡星","symbolSize":35,"category":1},{"name":"奥美拉唑","symbolSize":35,"category":1},{"name":"氯吡格雷","symbolSize":45,"category":0},{"name":"兰索拉唑","symbolSize":35,"category":1},{"name":"胰岛素","symbolSize":35,"category":1},{"name":"曲格列酮","symbolSize":35,"category":1},{"name":"硝苯地平","symbolSize":35,"category":1},{"name":"金刚烷胺","symbolSize":35,"category":1},{"name":"抗胆碱药","symbolSize":35,"category":1},{"name":"洛哌丁胺","symbolSize":35,"category":1},{"name":"阿托品","symbolSize":35,"category":1}],
+        links: [{"source":"舍曲林","target":"MAO抑制剂","lineStyle":{"color":"#e74c3c","width":5},"label":{"show":true,"formatter":"5级"}},{"source":"MAO抑制剂","target":"氟西汀","lineStyle":{"color":"#e74c3c","width":5},"label":{"show":true,"formatter":"5级"}},{"source":"MAO抑制剂","target":"帕罗西汀","lineStyle":{"color":"#e74c3c","width":5},"label":{"show":true,"formatter":"5级"}},{"source":"华法林","target":"阿司匹林","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"华法林","target":"布洛芬","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"华法林","target":"甲硝唑","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"ACEI","target":"螺内酯","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"ACEI","target":"氯化钾","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"地高辛","target":"胺碘酮","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"美托洛尔","target":"维拉帕米","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"二甲双胍","target":"碘造影剂","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"华法林","target":"阿司匹林","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"庆大霉素","target":"头孢噻啶","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"环孢素","target":"酮康唑","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"环孢素","target":"红霉素","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"环孢素","target":"阿托伐他汀","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"利福平","target":"口服避孕药","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"氢氯噻嗪","target":"锂盐","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"普萘洛尔","target":"维拉帕米","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"异烟肼","target":"苯妥英钠","lineStyle":{"color":"#e74c3c","width":4},"label":{"show":true,"formatter":"4级"}},{"source":"阿司匹林","target":"布洛芬","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"地高辛","target":"呋塞米","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"西咪替丁","target":"氨茶碱","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"氨茶碱","target":"红霉素","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"二甲双胍","target":"罗格列酮","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"华法林","target":"左氧氟沙星","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"华法林","target":"辛伐他汀","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"袢利尿剂","target":"阿米卡星","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"奥美拉唑","target":"氯吡格雷","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"氯吡格雷","target":"兰索拉唑","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"胰岛素","target":"曲格列酮","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"硝苯地平","target":"地高辛","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"异烟肼","target":"利福平","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"金刚烷胺","target":"抗胆碱药","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"阿司匹林","target":"布洛芬","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"阿司匹林","target":"氯吡格雷","lineStyle":{"color":"#f39c12","width":3},"label":{"show":true,"formatter":"3级"}},{"source":"洛哌丁胺","target":"阿托品","lineStyle":{"color":"#3498db","width":2},"label":{"show":true,"formatter":"2级"}}],
+        categories: [{"name":"高风险药物"},{"name":"中风险药物"},{"name":"低风险药物"}],
+        lineStyle: { curveness: 0.3 },
+        force: {
+          repulsion: 200,
+          edgeLength: [50, 200],
+          layoutAnimation: true
+        }
+      }]
+    });
+
+    // 风险分布饼图
+    distributionChart.setOption({
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      legend: { bottom: 10, left: 'center' },
+      series: [{
+        type: 'pie',
+        radius: ['40%', '70%'],
+        avoidLabelOverlap: false,
+        itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+        label: { show: true, formatter: '{b}: {c}' },
+        data: [{"name":"高风险","value":20,"itemStyle":{"color":"#e74c3c"}},{"name":"中风险","value":16,"itemStyle":{"color":"#f39c12"}},{"name":"低风险","value":1,"itemStyle":{"color":"#3498db"}}]
+      }]
+    });
+
+    // 风险热力图
+    heatmapChart.setOption({
+      tooltip: {
+        position: 'top',
+        formatter: function(params) {
+          return params.data[2] + '级风险';
+        }
+      },
+      grid: {
+        left: '3%',
+        right: '10%',
+        bottom: '3%',
+        top: '10%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: heatmapData.drugs,
+        splitArea: { show: true },
+        axisLabel: { rotate: 45, interval: 0 }
+      },
+      yAxis: {
+        type: 'category',
+        data: heatmapData.drugs,
+        splitArea: { show: true },
+        axisLabel: { interval: 0 }
+      },
+      visualMap: {
+        min: 0,
+        max: 5,
+        calculable: true,
+        orient: 'horizontal',
+        left: 'center',
+        bottom: '0%',
+        inRange: {
+          color: ['#50a3ba', '#eac736', '#d94e5d']
+        }
+      },
+      series: [{
+        type: 'heatmap',
+        data: heatmapData.data,
+        label: { show: true, formatter: function(params) { return params.data[2]; } },
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowColor: 'rgba(0, 0, 0, 0.5)'
+          }
+        }
+      }]
+    });
+
+    // 响应式
+    window.addEventListener('resize', () => {
+      networkChart.resize();
+      distributionChart.resize();
+      heatmapChart.resize();
+    });
+  </script>
+</body>
+</html>

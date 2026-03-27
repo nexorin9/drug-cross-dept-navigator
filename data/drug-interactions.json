@@ -1,0 +1,506 @@
+[
+  {
+    "source": "华法林",
+    "target": "阿司匹林",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "阿司匹林抑制血小板聚集，与华法林联用增加出血风险",
+    "suggestion": "如需联用，应降低华法林剂量，并密切监测INR",
+    "clinicalEffect": "增加出血风险，可能导致严重出血"
+  },
+  {
+    "source": "华法林",
+    "target": "布洛芬",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "布洛芬抑制血小板聚集，与华法林联用增加出血风险",
+    "suggestion": "建议使用对乙酰氨基酚替代布洛芬",
+    "clinicalEffect": "增加出血风险"
+  },
+  {
+    "source": "华法林",
+    "target": "甲硝唑",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "甲硝唑抑制华法林代谢，增强抗凝作用",
+    "suggestion": "密切监测INR，必要时减少华法林剂量",
+    "clinicalEffect": "抗凝作用增强，出血风险增加"
+  },
+  {
+    "source": "华法林",
+    "target": "氟康唑",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "氟康唑抑制华法林代谢，增强抗凝作用",
+    "suggestion": "监测INR，必要时减量",
+    "clinicalEffect": "抗凝作用增强"
+  },
+  {
+    "source": "华法林",
+    "target": "红霉素",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "红霉素抑制华法林代谢，增强抗凝作用",
+    "suggestion": "监测INR，必要时减量",
+    "clinicalEffect": "抗凝作用增强"
+  },
+  {
+    "source": "华法林",
+    "target": "左氧氟沙星",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "左氧氟沙星可能增强华法林抗凝作用",
+    "suggestion": "监测INR",
+    "clinicalEffect": "抗凝作用增强"
+  },
+  {
+    "source": "华法林",
+    "target": "辛伐他汀",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "辛伐他汀可能增强华法林抗凝作用",
+    "suggestion": "监测INR",
+    "clinicalEffect": "抗凝作用轻度增强"
+  },
+  {
+    "source": "ACEI",
+    "target": "螺内酯",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "ACEI与螺内酯联用可能导致高钾血症",
+    "suggestion": "密切监测血钾水平，如血钾>5.0mmol/L应停药",
+    "clinicalEffect": "高钾血症，严重时可导致心律失常"
+  },
+  {
+    "source": "ACEI",
+    "target": "氯化钾",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "ACEI与钾剂联用可能导致高钾血症",
+    "suggestion": "避免联用，或密切监测血钾",
+    "clinicalEffect": "高钾血症"
+  },
+  {
+    "source": "ACEI",
+    "target": "阿司匹林",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "阿司匹林可能降低ACEI降压效果",
+    "suggestion": "注意血压监测",
+    "clinicalEffect": "降压效果可能减弱"
+  },
+  {
+    "source": "地高辛",
+    "target": "胺碘酮",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "胺碘酮增加地高辛血药浓度，可能导致地高辛中毒",
+    "suggestion": "地高辛剂量减半，并监测血药浓度",
+    "clinicalEffect": "地高辛中毒，表现为恶心、呕吐、心律失常"
+  },
+  {
+    "source": "地高辛",
+    "target": "呋塞米",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "呋塞米导致低钾血症，增加地高辛毒性风险",
+    "suggestion": "注意补钾，监测血钾水平",
+    "clinicalEffect": "地高辛毒性增加"
+  },
+  {
+    "source": "地高辛",
+    "target": "奎尼丁",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "奎尼丁增加地高辛血药浓度",
+    "suggestion": "地高辛剂量减半，监测血药浓度",
+    "clinicalEffect": "地高辛中毒风险增加"
+  },
+  {
+    "source": "西咪替丁",
+    "target": "氨茶碱",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "西咪替丁降低氨茶碱代谢，增加氨茶碱血药浓度",
+    "suggestion": "监测氨茶碱血药浓度，必要时减量",
+    "clinicalEffect": "氨茶碱血药浓度升高，可能出现恶心、呕吐"
+  },
+  {
+    "source": "红霉素",
+    "target": "氨茶碱",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "红霉素降低氨茶碱代谢，增加氨茶碱血药浓度",
+    "suggestion": "监测氨茶碱血药浓度",
+    "clinicalEffect": "氨茶碱血药浓度升高"
+  },
+  {
+    "source": "左氧氟沙星",
+    "target": "氨茶碱",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "左氧氟沙星可能增加氨茶碱血药浓度",
+    "suggestion": "监测氨茶碱血药浓度",
+    "clinicalEffect": "氨茶碱血药浓度升高"
+  },
+  {
+    "source": "环丙沙星",
+    "target": "氨茶碱",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "环丙沙星增加氨茶碱血药浓度",
+    "suggestion": "监测氨茶碱血药浓度",
+    "clinicalEffect": "氨茶碱血药浓度升高"
+  },
+  {
+    "source": "克林霉素",
+    "target": "阿司匹林",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "两药联用可能增加血栓风险",
+    "suggestion": "密切观察出血体征",
+    "clinicalEffect": "血小板聚集抑制增强"
+  },
+  {
+    "source": "甲硝唑",
+    "target": "乙醇",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "甲硝唑抑制乙醛脱氢酶，导致乙醛蓄积",
+    "suggestion": "用药期间禁止饮酒",
+    "clinicalEffect": "双硫仑样反应：面色潮红、恶心、呕吐"
+  },
+  {
+    "source": "头孢哌酮",
+    "target": "乙醇",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "头孢哌酮抑制乙醛脱氢酶，导致乙醛蓄积",
+    "suggestion": "用药期间禁止饮酒",
+    "clinicalEffect": "双硫仑样反应"
+  },
+  {
+    "source": "格列本脲",
+    "target": "乙醇",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "乙醇增强格列本脲降糖作用",
+    "suggestion": "注意低血糖风险",
+    "clinicalEffect": "低血糖风险增加"
+  },
+  {
+    "source": "二甲双胍",
+    "target": "碘造影剂",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "造影剂可能导致急性肾损伤，增加二甲双胍乳酸酸中毒风险",
+    "suggestion": "造影前48小时停用二甲双胍，造影后复查肾功能再恢复用药",
+    "clinicalEffect": "乳酸酸中毒风险"
+  },
+  {
+    "source": "链霉素",
+    "target": "袢利尿剂",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "袢利尿剂增强链霉素耳毒性",
+    "suggestion": "避免联用，或监测听力",
+    "clinicalEffect": "耳毒性增加"
+  },
+  {
+    "source": "阿米卡星",
+    "target": "袢利尿剂",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "袢利尿剂增强氨基糖苷类耳毒性",
+    "suggestion": "避免联用，或监测听力",
+    "clinicalEffect": "耳毒性增加"
+  },
+  {
+    "source": "庆大霉素",
+    "target": "头孢噻啶",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "两药联用增加肾毒性风险",
+    "suggestion": "避免联用，或密切监测肾功能",
+    "clinicalEffect": "肾毒性增加"
+  },
+  {
+    "source": "环孢素",
+    "target": "酮康唑",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "酮康唑抑制环孢素代谢，增加血药浓度",
+    "suggestion": "环孢素剂量减半，监测血药浓度",
+    "clinicalEffect": "环孢素毒性增加"
+  },
+  {
+    "source": "环孢素",
+    "target": "红霉素",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "红霉素抑制环孢素代谢，增加血药浓度",
+    "suggestion": "环孢素剂量减半，监测血药浓度",
+    "clinicalEffect": "环孢素毒性增加"
+  },
+  {
+    "source": "他克莫司",
+    "target": "氟康唑",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "氟康唑抑制他克莫司代谢，增加血药浓度",
+    "suggestion": "他克莫司剂量减半，监测血药浓度",
+    "clinicalEffect": "他克莫司毒性增加"
+  },
+  {
+    "source": "他克莫司",
+    "target": "克拉霉素",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "克拉霉素抑制他克莫司代谢，增加血药浓度",
+    "suggestion": "他克莫司剂量减半，监测血药浓度",
+    "clinicalEffect": "他克莫司毒性增加"
+  },
+  {
+    "source": "奥美拉唑",
+    "target": "氯吡格雷",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "奥美拉唑抑制氯吡格雷活化，降低抗血小板效果",
+    "suggestion": "考虑使用泮托拉唑替代",
+    "clinicalEffect": "抗血小板效果降低"
+  },
+  {
+    "source": "兰索拉唑",
+    "target": "氯吡格雷",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "兰索拉唑抑制氯吡格雷活化，降低抗血小板效果",
+    "suggestion": "考虑使用泮托拉唑替代",
+    "clinicalEffect": "抗血小板效果降低"
+  },
+  {
+    "source": "利福平",
+    "target": "口服避孕药",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "利福平加速口服避孕药代谢，降低避孕效果",
+    "suggestion": "联用时使用其他避孕方式",
+    "clinicalEffect": "避孕失败风险增加"
+  },
+  {
+    "source": "利福平",
+    "target": "华法林",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "利福平加速华法林代谢，降低抗凝效果",
+    "suggestion": "监测INR，可能需要增加华法林剂量",
+    "clinicalEffect": "抗凝效果降低"
+  },
+  {
+    "source": "苯妥英钠",
+    "target": "华法林",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "苯妥英钠影响华法林抗凝效果",
+    "suggestion": "监测INR，调整剂量",
+    "clinicalEffect": "抗凝效果不稳定"
+  },
+  {
+    "source": "卡马西平",
+    "target": "氯丙嗪",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "卡马西平增强氯丙嗪代谢，降低其疗效",
+    "suggestion": "监测疗效，必要时调整剂量",
+    "clinicalEffect": "氯丙嗪疗效降低"
+  },
+  {
+    "source": "舍曲林",
+    "target": "MAO抑制剂",
+    "interactionType": "contraindicated",
+    "severity": 5,
+    "description": "两药联用可能导致5-HT综合征，危及生命",
+    "suggestion": "禁止联用，MAO抑制剂停用2周后才能使用舍曲林",
+    "clinicalEffect": "5-HT综合征：高热、抽搐、意识障碍"
+  },
+  {
+    "source": "氟西汀",
+    "target": "MAO抑制剂",
+    "interactionType": "contraindicated",
+    "severity": 5,
+    "description": "两药联用可能导致5-HT综合征，危及生命",
+    "suggestion": "禁止联用，氟西汀停用5周后才能使用MAO抑制剂",
+    "clinicalEffect": "5-HT综合征"
+  },
+  {
+    "source": "帕罗西汀",
+    "target": "MAO抑制剂",
+    "interactionType": "contraindicated",
+    "severity": 5,
+    "description": "两药联用可能导致5-HT综合征",
+    "suggestion": "禁止联用",
+    "clinicalEffect": "5-HT综合征"
+  },
+  {
+    "source": "曲格列酮",
+    "target": "胰岛素",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "曲格列酮增强胰岛素降糖作用",
+    "suggestion": "减少胰岛素剂量，密切监测血糖",
+    "clinicalEffect": "低血糖风险增加"
+  },
+  {
+    "source": "罗格列酮",
+    "target": "二甲双胍",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "两药联用增强降糖效果",
+    "suggestion": "监测血糖，可能需调整剂量",
+    "clinicalEffect": "低血糖风险增加"
+  },
+  {
+    "source": "阿托伐他汀",
+    "target": "环孢素",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "环孢素增加阿托伐他汀血药浓度，增加肌病风险",
+    "suggestion": "避免联用，或使用普伐他汀",
+    "clinicalEffect": "肌病风险增加"
+  },
+  {
+    "source": "辛伐他汀",
+    "target": "环孢素",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "环孢素增加辛伐他汀血药浓度，增加肌病风险",
+    "suggestion": "避免联用，或使用普伐他汀",
+    "clinicalEffect": "横纹肌溶解症风险"
+  },
+  {
+    "source": "洛哌丁胺",
+    "target": "阿托品",
+    "interactionType": "mild",
+    "severity": 2,
+    "description": "两药联用可能增强抗胆碱作用",
+    "suggestion": "注意抗胆碱副作用",
+    "clinicalEffect": "口干、便秘加重"
+  },
+  {
+    "source": "异烟肼",
+    "target": "苯妥英钠",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "异烟肼抑制苯妥英钠代谢，增加其毒性",
+    "suggestion": "监测苯妥英钠血药浓度",
+    "clinicalEffect": "苯妥英钠毒性增加"
+  },
+  {
+    "source": "异烟肼",
+    "target": "利福平",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "两药联用增加肝毒性风险",
+    "suggestion": "密切监测肝功能",
+    "clinicalEffect": "肝损伤风险增加"
+  },
+  {
+    "source": "金刚烷胺",
+    "target": "抗胆碱药",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "金刚烷胺增强抗胆碱药作用",
+    "suggestion": "减少抗胆碱药剂量",
+    "clinicalEffect": "抗胆碱副作用加重"
+  },
+  {
+    "source": "左旋多巴",
+    "target": "维生素B6",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "维生素B6降低左旋多巴疗效",
+    "suggestion": "避免联用或使用复方左旋多巴制剂",
+    "clinicalEffect": "抗震颤麻痹效果降低"
+  },
+  {
+    "source": "西酞普兰",
+    "target": "三氟拉嗪",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "两药联用增加Q-T间期延长风险",
+    "suggestion": "监测心电图",
+    "clinicalEffect": "心律失常风险"
+  },
+  {
+    "source": "美托洛尔",
+    "target": "维拉帕米",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "两药联用抑制心脏传导，增加心动过缓和心衰风险",
+    "suggestion": "避免联用，或密切监测心功能",
+    "clinicalEffect": "心动过缓、心衰"
+  },
+  {
+    "source": "普萘洛尔",
+    "target": "维拉帕米",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "两药联用抑制心脏传导",
+    "suggestion": "避免联用",
+    "clinicalEffect": "心动过缓、心脏停搏"
+  },
+  {
+    "source": "卡托普利",
+    "target": "螺内酯",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "两药联用增加高钾血症风险",
+    "suggestion": "密切监测血钾",
+    "clinicalEffect": "高钾血症"
+  },
+  {
+    "source": "硝苯地平",
+    "target": "地高辛",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "硝苯地平可能增加地高辛血药浓度",
+    "suggestion": "监测地高辛血药浓度",
+    "clinicalEffect": "地高辛毒性风险"
+  },
+  {
+    "source": "氢氯噻嗪",
+    "target": "锂盐",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "噻嗪类利尿剂减少锂盐排泄，增加锂中毒风险",
+    "suggestion": "避免联用，或监测血锂浓度",
+    "clinicalEffect": "锂中毒"
+  },
+  {
+    "source": "呋塞米",
+    "target": "庆大霉素",
+    "interactionType": "severe",
+    "severity": 4,
+    "description": "两药联用增加肾毒性和耳毒性风险",
+    "suggestion": "避免联用",
+    "clinicalEffect": "肾毒性、耳毒性增加"
+  },
+  {
+    "source": "阿司匹林",
+    "target": "布洛芬",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "布洛芬可能拮抗阿司匹林心血管保护作用",
+    "suggestion": "有心血管疾病者避免联用",
+    "clinicalEffect": "阿司匹林抗血小板效果降低"
+  },
+  {
+    "source": "阿司匹林",
+    "target": "氯吡格雷",
+    "interactionType": "moderate",
+    "severity": 3,
+    "description": "两药联用增强抗血小板作用",
+    "suggestion": "监测出血体征",
+    "clinicalEffect": "出血风险增加"
+  }
+]
